@@ -43,7 +43,7 @@ Requirements: Node.js, PostgreSQL
 
 1. Clone the repo
    ```
-   git clone https://github.com/YOUR-USERNAME/order-tracker.git
+   git clone https://github.com/jasdeepsinghvirk26/order-tracker.git
    cd order-tracker
    ```
 2. Create the database
