@@ -70,6 +70,22 @@ Requirements: Node.js, PostgreSQL
    ```
 5. Open http://localhost:3000
 
+## Performance
+
+I tested the "next 50 orders in a stage" query on 100,000 generated orders:
+
+```sql
+SELECT id, customer_name, pickup_time FROM orders
+WHERE status = 'received' ORDER BY pickup_time LIMIT 50;
+```
+
+| | Plan | Execution time |
+|---|---|---|
+| Before | Sequential scan + sort | 33.28 ms |
+| After | Index scan on `(status, pickup_time)` | ~0.25 ms |
+
+A composite index lets PostgreSQL jump to the status and read rows already sorted by pickup time, so it skips the full scan and the sort. That's about a 99% reduction in query time (measured locally with `EXPLAIN ANALYZE`).
+
 ## What I learned
 
 - Designing a relational database and using JOINs
